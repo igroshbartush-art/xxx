@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Učitavanje</title>
+<style>
+html,body{height:100%;margin:0;background:#000}
+body{display:flex;align-items:center;justify-content:center}
+#spinner{width:42px;height:42px;border-radius:50%;border:4px solid #333;border-top-color:#aaa;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#boo{display:none}
+</style>
+</head>
+<body>
+<div id="spinner"></div>
+<div id="boo"></div>
+<script>
+var ctx,started=false;
+function moo(){
+  try{
+    var o=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();
+    var t=ctx.currentTime;
+    o.type="sawtooth";o2.type="square";
+    o.frequency.setValueAtTime(150,t);o.frequency.linearRampToValueAtTime(95,t+1.8);
+    o2.frequency.setValueAtTime(152,t);o2.frequency.linearRampToValueAtTime(96,t+1.8);
+    f.type="lowpass";f.frequency.setValueAtTime(500,t);f.frequency.linearRampToValueAtTime(900,t+0.5);f.frequency.linearRampToValueAtTime(350,t+1.8);
+    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.6,t+0.2);g.gain.setValueAtTime(0.6,t+1.3);g.gain.exponentialRampToValueAtTime(0.0001,t+1.9);
+    o.connect(f);o2.connect(f);f.connect(g);g.connect(ctx.destination);
+    o.start(t);o2.start(t);o.stop(t+2);o2.stop(t+2);
+  }catch(e){}
+}
+function go(){
+  if(started)return;
+  var C=window.AudioContext||window.webkitAudioContext;
+  ctx=new C();
+  started=true;
+  var n=0,total=10;
+  function next(){
+    n++;
+    moo();
+    try{navigator.vibrate&&navigator.vibrate(300)}catch(e){}
+    if(n<total){setTimeout(next,2200);}
+  }
+  next();
+}
+document.addEventListener("click",go);
+document.addEventListener("touchend",go);
+</script>
+</body>
+</html>
