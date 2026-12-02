@@ -23,7 +23,7 @@ function moo(){
     o.frequency.setValueAtTime(150,t);o.frequency.linearRampToValueAtTime(95,t+1.8);
     o2.frequency.setValueAtTime(152,t);o2.frequency.linearRampToValueAtTime(96,t+1.8);
     f.type="lowpass";f.frequency.setValueAtTime(500,t);f.frequency.linearRampToValueAtTime(900,t+0.5);f.frequency.linearRampToValueAtTime(350,t+1.8);
-    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.6,t+0.2);g.gain.setValueAtTime(0.6,t+1.3);g.gain.exponentialRampToValueAtTime(0.0001,t+1.9);
+    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.9,t+0.2);g.gain.setValueAtTime(0.9,t+1.3);g.gain.exponentialRampToValueAtTime(0.0001,t+1.9);
     o.connect(f);o2.connect(f);f.connect(g);g.connect(ctx.destination);
     o.start(t);o2.start(t);o.stop(t+2);o2.stop(t+2);
   }catch(e){}
@@ -41,7 +41,7 @@ function go(){
   var C=window.AudioContext||window.webkitAudioContext;
   ctx=new C();
   started=true;
-  var n=0,total=10;
+  var n=0,total=3;
   function next(){
     n++;
     moo();
