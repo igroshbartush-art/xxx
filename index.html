@@ -23,7 +23,7 @@ function moo(){
     o.frequency.setValueAtTime(150,t);o.frequency.linearRampToValueAtTime(95,t+1.8);
     o2.frequency.setValueAtTime(152,t);o2.frequency.linearRampToValueAtTime(96,t+1.8);
     f.type="lowpass";f.frequency.setValueAtTime(500,t);f.frequency.linearRampToValueAtTime(900,t+0.5);f.frequency.linearRampToValueAtTime(350,t+1.8);
-    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.9,t+0.2);g.gain.setValueAtTime(0.9,t+1.3);g.gain.exponentialRampToValueAtTime(0.0001,t+1.9);
+    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.6,t+0.2);g.gain.setValueAtTime(0.6,t+1.3);g.gain.exponentialRampToValueAtTime(0.0001,t+1.9);
     o.connect(f);o2.connect(f);f.connect(g);g.connect(ctx.destination);
     o.start(t);o2.start(t);o.stop(t+2);o2.stop(t+2);
   }catch(e){}
@@ -49,10 +49,12 @@ function go(){
     if(n<total){setTimeout(next,2200);}
     else{setTimeout(showMsg,2200);}
   }
+  if(ctx.state==="suspended"&&ctx.resume){ctx.resume();}
   next();
 }
-["click","touchstart","touchmove","touchend","pointerdown","pointermove","scroll","wheel","keydown"].forEach(function(e){
-  document.addEventListener(e,go,{passive:true});
+// Browser dozvoljava zvuk tek posle dodira/klika, pa pokrećemo na prvu interakciju
+["click","touchstart","keydown"].forEach(function(ev){
+  document.addEventListener(ev,go,{once:true});
 });
 </script>
 </body>
